@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		2CC26BC42F9562D900D65901 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 2CC26BC32F9562D900D65901 /* FirebaseAuth */; };
+		2CC26BD22FA44D0900D65901 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 2CC26BD12FA44D0900D65901 /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -28,6 +29,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2CC26BC42F9562D900D65901 /* FirebaseAuth in Frameworks */,
+				2CC26BD22FA44D0900D65901 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -79,6 +81,7 @@
 			name = SpellBrowser5e;
 			packageProductDependencies = (
 				2CC26BC32F9562D900D65901 /* FirebaseAuth */,
+				2CC26BD12FA44D0900D65901 /* FirebaseFirestore */,
 			);
 			productName = SpellBrowser5e;
 			productReference = 2CC26BA42F82CD1900D65901 /* SpellBrowser5e.app */;
@@ -379,6 +382,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 2CC26BC12F95624E00D65901 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseAuth;
+		};
+		2CC26BD12FA44D0900D65901 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2CC26BC12F95624E00D65901 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

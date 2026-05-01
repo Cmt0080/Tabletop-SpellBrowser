@@ -17,9 +17,13 @@ class SpellViewModel: ObservableObject {
     let baseURL = "https://www.dnd5eapi.co/api/2014"
 
     // Fetch the full list of spells
-    func fetchSpells() async {
+    func fetchSpells(level: Int? = nil) async {
         isLoading = true
-        guard let url = URL(string: "\(baseURL)/spells") else { return }
+        var urlString = "\(baseURL)/spells"
+        if let level = level {
+            urlString += "?level=\(level)"
+        }
+        guard let url = URL(string: urlString) else { return }
 
         do {
             let (data, _) = try await URLSession.shared.data(from: url)
@@ -45,3 +49,4 @@ class SpellViewModel: ObservableObject {
         }
     }
 }
+

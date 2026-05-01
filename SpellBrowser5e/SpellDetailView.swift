@@ -10,6 +10,7 @@ import SwiftUI
 struct SpellDetailView: View {
     let index: String
     @ObservedObject var viewModel: SpellViewModel
+    @StateObject var favoritesViewModel = FavoritesViewModel()
 
     var body: some View {
         ScrollView {
@@ -42,8 +43,20 @@ struct SpellDetailView: View {
             .padding()
         }
         .navigationTitle("Spell Detail")
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button {
+                    favoritesViewModel.toggleFavorite(index: index)
+                } label: {
+                    Image(systemName: favoritesViewModel.isFavorite(index) ? "heart.fill" : "heart")
+                        .foregroundColor(.red)
+                }
+            }
+        }
         .task {
             await viewModel.fetchSpellDetail(index: index)
+            favoritesViewModel.loadFavorites()
         }
     }
 }
+
